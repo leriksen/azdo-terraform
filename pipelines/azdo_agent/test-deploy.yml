@@ -1,0 +1,17 @@
+pool:
+  vmImage: ubuntu-latest
+
+trigger: none
+stages:
+  - stage: deploy
+    displayName: Deploy
+    jobs:
+      - deployment: deploy
+        displayName: deploy test
+        environment: azdo
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - bash: |
+                    echo hello
